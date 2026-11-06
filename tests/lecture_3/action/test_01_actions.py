@@ -4,7 +4,7 @@ Slide: "Every user gesture has its own method".
     click · dblclick · fill · check · select_option · hover · drag_to · set_input_files
 
 Each action WAITS until the element is ready (visible, stable, enabled),
-see tests/waits/test_01_waits.py.
+see tests/lecture_3/waits/test_01_waits.py.
 """
 from pathlib import Path
 

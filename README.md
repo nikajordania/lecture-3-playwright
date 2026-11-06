@@ -24,21 +24,21 @@ uv run pytest
 
 | Package | Slide topic | File |
 |---|---|---|
-| `locators` | DOM tree, DevTools, CSS selectors | `tests/locators/test_01_css_selectors.py` |
-| `locators` | XPath: axes, `contains()`, `last()` | `tests/locators/test_02_xpath.py` |
-| `locators` | An id that changes on every load | `tests/locators/test_03_dynamic_ids.py` |
-| `locators` | Locator ladder: role, label, placeholder, text, alt, title, test id | `tests/locators/test_04_user_facing_locators.py` |
-| `action` | Every gesture has its own method | `tests/action/test_01_actions.py` |
-| `action` | Dialogs and new tabs | `tests/action/test_02_dialogs_and_tabs.py` |
-| `check` | `expect()` assertions | `tests/check/test_01_assertions.py` |
-| `data` | Boundaries, equivalence classes, `parametrize` | `tests/data/test_01_parametrize.py` |
-| `data` | Fixture: before / after with `yield` | `tests/data/test_02_fixtures.py` |
-| `check` | Many `expect()` conditions (table below) | `tests/check/test_02_expect_combinations.py` |
-| `waits` | Actions wait by themselves, `assert` after `wait_for()` vs `expect()` | `tests/waits/test_01_waits.py` |
+| `locators` | DOM tree, DevTools, CSS selectors | `tests/lecture_3/locators/test_01_css_selectors.py` |
+| `locators` | XPath: axes, `contains()`, `last()` | `tests/lecture_3/locators/test_02_xpath.py` |
+| `locators` | An id that changes on every load | `tests/lecture_3/locators/test_03_dynamic_ids.py` |
+| `locators` | Locator ladder: role, label, placeholder, text, alt, title, test id | `tests/lecture_3/locators/test_04_user_facing_locators.py` |
+| `action` | Every gesture has its own method | `tests/lecture_3/action/test_01_actions.py` |
+| `action` | Dialogs and new tabs | `tests/lecture_3/action/test_02_dialogs_and_tabs.py` |
+| `check` | `expect()` assertions | `tests/lecture_3/check/test_01_assertions.py` |
+| `data` | Boundaries, equivalence classes, `parametrize` | `tests/lecture_3/data/test_01_parametrize.py` |
+| `data` | Fixture: before / after with `yield` | `tests/lecture_3/data/test_02_fixtures.py` |
+| `check` | Many `expect()` conditions (table below) | `tests/lecture_3/check/test_02_expect_combinations.py` |
+| `waits` | Actions wait by themselves, `assert` after `wait_for()` vs `expect()` | `tests/lecture_3/waits/test_01_waits.py` |
 
 ## Waits
 
-`tests/waits/test_01_waits.py` shows three ways to deal with a slow page:
+`tests/lecture_3/waits/test_01_waits.py` shows three ways to deal with a slow page:
 
 | Way | How it waits |
 |---|---|
@@ -79,11 +79,11 @@ Do not use `time.sleep()` - it always waits the full time.
 ## Run
 
 ```bash
-uv run pytest tests/locators -v                          # one package
-uv run pytest tests/check/test_01_assertions.py -v       # one file
+uv run pytest tests/lecture_3/locators -v                          # one package
+uv run pytest tests/lecture_3/check/test_01_assertions.py -v       # one file
 uv run pytest -k "bad user" -v                           # one parametrize case by its id
 uv run pytest --lf                                       # only the tests that failed last time
-uv run pytest tests/action --slowmo 500                  # watch the browser slowly
+uv run pytest tests/lecture_3/action --slowmo 500                  # watch the browser slowly
 uv run playwright codegen https://the-internet.herokuapp.com/login   # record clicks as code
 ```
 
