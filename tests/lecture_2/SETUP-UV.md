@@ -29,7 +29,7 @@ uv init my-playwright-project
 cd my-playwright-project
 ```
 
-uv creates `pyproject.toml`, `.python-version`, `README.md` and `main.py`. You can delete `main.py`; you will not need it.
+uv creates `pyproject.toml`, `.python-version`, `../lecture_3/README.md` and `main.py`. You can delete `main.py`; you will not need it.
 
 ## 3. Add Playwright and pytest
 
