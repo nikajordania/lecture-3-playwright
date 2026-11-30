@@ -1,11 +1,6 @@
 # Lecture 9 · API tests in Python: the first step
 
-The same booking scenario as in Postman (`lecture-9/postman`, folder `02 Booking CRUD`), written twice:
-
-| Package | Library | Test |
-|---|---|---|
-| `requests_example` | [requests](https://requests.readthedocs.io/) | `test_booking_requests.py` |
-| `httpx_example` | [httpx2](https://pypi.org/project/httpx2/) — the maintained fork of httpx | `test_booking_httpx.py` |
+The same booking scenario as in Postman (`lecture-9/postman`, folder `02 Booking CRUD`), written with [requests](https://requests.readthedocs.io/): `requests_example/test_booking_requests.py`.
 
 Everything is hardcoded in **one test** on purpose: URLs, data, login, checks. No fixtures, no client class, no Allure steps yet. The test shows the raw idea: send a request, check the status, headers and body. Lecture 10 turns it into clean tests.
 
@@ -14,10 +9,9 @@ The scenario: token → create → read by id (path parameter) → search (query
 ## Run
 
 ```powershell
-uv sync                                               # installs requests and httpx2
+uv sync                                               # installs requests
 uv run pytest tests/lecture_9 -v                      # everything
 uv run pytest tests/lecture_9/requests_example -v
-uv run pytest tests/lecture_9/httpx_example -v
 ```
 
 No browser opens: `conftest.py` here replaces the root `block_ads(page)` fixture.
@@ -43,15 +37,6 @@ uv run pytest tests/lecture_9/request_anatomy/test_03_query_parameters.py -v
 
 Expected: everything passes; 3 tests are `xfailed` on purpose — they expect the correct answer (400, 415) and restful-booker answers 500 or 200. If restful-booker ever fixes the bug, `strict=True` turns them red so we notice.
 
-## requests vs httpx2
-
-| | requests | httpx2 |
-|---|---|---|
-| import | `import requests` | `import httpx2` |
-| one call | `requests.get(url, params=..., headers=..., json=..., timeout=10)` | the same with `httpx2.get(...)` |
-| base URL | write the whole URL every time | `httpx2.Client(base_url=...)` |
-| default timeout | **none**: always pass `timeout=` | 5 s |
-| headers for every request | `requests.Session()` | `Client(headers=...)` |
-| async, HTTP/2 | no | yes |
+## Unusual answers
 
 `restful-booker` has some answers that break the usual REST rules (200 on create, 201 on delete, 403 without token). The tests check what it really answers and say so in a comment. The full list is in `lecture-9/postman/README.md`.
