@@ -3,9 +3,15 @@ name = "lecture-3-playwright"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
-    "pytest>=9.1.1",
+    "allure-pytest>=2.15.0",
+    "httpx2>=2.17.0",
+    "pytest>=9.2.0",
     "pytest-html>=4.2.0",
     "pytest-playwright>=0.10.0",
+    "pytest-rerunfailures>=16.0",
+    "pytest-timeout>=2.4.0",
+    "pytest-xdist>=3.8.0",
+    "requests>=2.32",
 ]
 
 # this for configuration pytest
@@ -14,3 +20,10 @@ testpaths = ["tests"]
 
 # --headed: always open a visible browser window (no headless mode).
 addopts = '--headed'
+
+# Lecture 8: our own markers. Registered markers do not give a warning,
+# and `uv run pytest --markers` shows them with this text.
+markers = [
+    "smoke: the most important checks, run them first",
+    "slow: tests that take a few seconds",
+]

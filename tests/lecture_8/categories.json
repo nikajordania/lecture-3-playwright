@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Timeout: page or element too slow",
+    "matchedStatuses": ["broken", "failed"],
+    "messageRegex": ".*Timeout.*"
+  },
+  {
+    "name": "Assertion: wrong text, value or count",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*(AssertionError|Locator expected).*"
+  },
+  {
+    "name": "Test code error",
+    "matchedStatuses": ["broken"],
+    "messageRegex": ".*(NameError|TypeError|AttributeError|KeyError).*"
+  },
+  {
+    "name": "Skipped on purpose",
+    "matchedStatuses": ["skipped"]
+  }
+]
